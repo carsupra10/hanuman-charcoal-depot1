@@ -41,12 +41,12 @@ export function Header() {
       )}
     >
       <div className="container-x flex h-[72px] items-center justify-between gap-6">
-        <a href="#top" className="flex items-center gap-3 leading-none" aria-label="Hanuman Charcoal Depot, home">
-          <span className="flex flex-col">
-            <span className="font-display text-2xl font-bold tracking-wide">HANUMAN</span>
-            <span className="hidden font-display text-xs font-semibold tracking-[0.2em] text-cream-text sm:block">CHARCOAL DEPOT</span>
+        <a href="#top" className="flex min-w-0 items-center gap-2 leading-none sm:gap-3" aria-label="Hanuman Charcoal Depot, home">
+          <span className="flex min-w-0 flex-col">
+            <span className="font-display text-xl font-bold tracking-wide sm:text-2xl">HANUMAN</span>
+            <span className="font-display text-[0.6rem] font-semibold tracking-[0.18em] text-cream-text sm:text-xs sm:tracking-[0.2em]">CHARCOAL DEPOT</span>
           </span>
-          <span className="eyebrow border border-line-dark px-2 py-1 text-[0.625rem] text-cream-text">Est. 1936</span>
+          <span className="eyebrow shrink-0 border border-line-dark px-1.5 py-1 text-[0.5625rem] text-cream-text sm:px-2 sm:text-[0.625rem]">Est. 1936</span>
         </a>
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex gap-9">

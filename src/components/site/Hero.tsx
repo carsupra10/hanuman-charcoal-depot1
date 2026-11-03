@@ -51,35 +51,36 @@ export function Hero() {
         1936
       </span>
 
-      <div className="container-x relative flex flex-1 items-center pb-16 pt-32">
+      <div className="container-x relative flex flex-1 items-center pb-10 pt-24 sm:pb-14 sm:pt-32">
         <div className="max-w-3xl">
           <p className="eyebrow animate-rise text-cream-text">Chennai · Established 1936</p>
           <h1 id="hero-title" className="display-xl mt-6 animate-rise [animation-delay:120ms]">
             Trusted since 1936.<br />Built across generations.
           </h1>
-          <p className="mt-7 max-w-xl animate-rise text-lg text-cream-text [animation-delay:240ms]">
+          <p className="mt-6 max-w-xl animate-rise text-base text-cream-text [animation-delay:240ms] sm:mt-7 sm:text-lg">
             Premium charcoal and industrial supplies, backed by three generations of experience and dependable distribution across Tamil Nadu.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-8 animate-rise [animation-delay:360ms]">
+          <div className="mt-8 flex flex-col items-start gap-5 animate-rise [animation-delay:360ms] sm:mt-10 sm:flex-row sm:items-center sm:gap-8">
             <a href="#products" className="bg-primary px-7 py-4 font-semibold text-primary-foreground transition-opacity hover:opacity-85">Explore Products</a>
             <a href="#enquiry" className="font-semibold underline decoration-1 underline-offset-8 hover:decoration-2">Request a Bulk Quote</a>
           </div>
         </div>
       </div>
 
-      {!reduced && (
-        <button type="button" onClick={toggle} aria-label={playing ? "Pause background video" : "Play background video"}
-          className="absolute bottom-24 right-5 z-10 flex h-11 w-11 items-center justify-center border border-line-dark bg-espresso/70 xl:right-auto xl:left-[calc(50%+580px)] max-xl:bottom-20">
-          {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}
-        </button>
-      )}
-
       <div className="relative border-t border-line-dark bg-espresso/60">
-        <ul className="container-x grid grid-cols-1 sm:grid-cols-3">
-          {["Third-generation business", "Bulk & wholesale", "Across Tamil Nadu"].map((t, i) => (
-            <li key={t} className={`eyebrow py-4 text-cream-text ${i ? "sm:border-l sm:border-line-dark sm:pl-6" : ""}`}>{t}</li>
-          ))}
-        </ul>
+        <div className="container-x relative">
+          {!reduced && (
+            <button type="button" onClick={toggle} aria-label={playing ? "Pause background video" : "Play background video"}
+              className="absolute bottom-full right-[clamp(1.25rem,4vw,2.5rem)] z-10 mb-4 flex h-10 w-10 items-center justify-center border border-line-dark bg-espresso/70 transition-colors hover:bg-espresso sm:h-11 sm:w-11">
+              {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}
+            </button>
+          )}
+          <ul className="grid grid-cols-3 divide-x divide-line-dark text-center sm:text-left">
+            {["Third-generation business", "Bulk & wholesale", "Across Tamil Nadu"].map((t, i) => (
+              <li key={t} className={`eyebrow py-3 text-cream-text sm:py-4 ${i ? "pl-2 sm:pl-6" : ""}`}>{t}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

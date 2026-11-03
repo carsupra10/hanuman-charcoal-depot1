@@ -1,0 +1,86 @@
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
+import { media } from "@/config/site";
+
+export function Hero() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [reduced, setReduced] = useState(true);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(mq.matches);
+    const on = () => setReduced(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || reduced) return;
+    v.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+  }, [reduced]);
+
+  const toggle = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) v.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    else { v.pause(); setPlaying(false); }
+  };
+
+  return (
+    <section id="top" className="relative flex min-h-[90svh] flex-col overflow-hidden bg-espresso" aria-labelledby="hero-title">
+      <img src={media.heroPoster} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+      {!reduced && (
+        <video
+          ref={ref}
+          className="absolute inset-0 h-full w-full object-cover"
+          src={media.heroVideo}
+          poster={media.heroPoster}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+        />
+      )}
+      <div className="absolute inset-0 bg-overlay-hero" aria-hidden />
+      <span aria-hidden className="outline-text pointer-events-none absolute bottom-24 right-8 hidden select-none font-display text-[16rem] font-bold leading-none xl:block">
+        1936
+      </span>
+
+      <div className="container-x relative flex flex-1 items-center pb-16 pt-32">
+        <div className="max-w-3xl">
+          <p className="eyebrow animate-rise text-cream-text">Chennai · Established 1936</p>
+          <h1 id="hero-title" className="display-xl mt-6 animate-rise [animation-delay:120ms]">
+            Trusted since 1936.<br />Built across generations.
+          </h1>
+          <p className="mt-7 max-w-xl animate-rise text-lg text-cream-text [animation-delay:240ms]">
+            Premium charcoal and industrial supplies, backed by three generations of experience and dependable distribution across Tamil Nadu.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-8 animate-rise [animation-delay:360ms]">
+            <a href="#products" className="bg-primary px-7 py-4 font-semibold text-primary-foreground transition-opacity hover:opacity-85">Explore Products</a>
+            <a href="#enquiry" className="font-semibold underline decoration-1 underline-offset-8 hover:decoration-2">Request a Bulk Quote</a>
+          </div>
+        </div>
+      </div>
+
+      {!reduced && (
+        <button type="button" onClick={toggle} aria-label={playing ? "Pause background video" : "Play background video"}
+          className="absolute bottom-24 right-5 z-10 flex h-11 w-11 items-center justify-center border border-line-dark bg-espresso/70 xl:right-auto xl:left-[calc(50%+580px)] max-xl:bottom-20">
+          {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}
+        </button>
+      )}
+
+      <div className="relative border-t border-line-dark bg-espresso/60">
+        <ul className="container-x grid grid-cols-1 sm:grid-cols-3">
+          {["Third-generation business", "Bulk & wholesale", "Across Tamil Nadu"].map((t, i) => (
+            <li key={t} className={`eyebrow py-4 text-cream-text ${i ? "sm:border-l sm:border-line-dark sm:pl-6" : ""}`}>{t}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

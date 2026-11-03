@@ -9,7 +9,7 @@ export type Enquiry = {
   message: string;
 };
 
-export type EnquiryErrors = Partial<Record<keyof Enquiry, string>>;
+export type EnquiryErrors = Partial<Record<keyof Enquiry, string | undefined>>;
 
 export const emptyEnquiry: Enquiry = {
   name: "",

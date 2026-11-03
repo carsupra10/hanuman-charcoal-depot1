@@ -141,7 +141,7 @@ function aria(name: string, error?: string) {
   return { "aria-invalid": error ? true : undefined, "aria-describedby": error ? `${name}-error` : undefined } as const;
 }
 
-function Field({ label, name, required, error, full, children }: { label: string; name: string; required?: boolean; error?: string; full?: boolean; children: ReactNode }) {
+function Field({ label, name, required, error, full, children }: { label: string; name: string; required?: boolean; error?: string | undefined; full?: boolean; children: ReactNode }) {
   return (
     <div className={full ? "sm:col-span-2" : ""}>
       <label htmlFor={name} className="eyebrow text-ink-soft">

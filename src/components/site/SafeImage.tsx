@@ -22,7 +22,7 @@ export function SafeImage({ src, alt, label, widths = [640, 1066, 1600], sizes =
   }
   return (
     <img
-      src={src(widths[1] ?? widths[0])}
+      src={src(widths[1] ?? widths[0] ?? 1066)}
       srcSet={widths.map((w) => `${src(w)} ${w}w`).join(", ")}
       sizes={sizes}
       alt={alt}

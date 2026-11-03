@@ -35,7 +35,7 @@ export function Products({ onEnquire }: { onEnquire: (p: string) => void }) {
         </div>
 
         <div className="mt-14 grid gap-8 md:grid-cols-2">
-          {[a, b].map((p, i) => (
+          {[a, b].filter((p): p is NonNullable<typeof p> => Boolean(p)).map((p, i) => (
             <article key={p.name} className="group">
               <div className="aspect-[4/3] overflow-hidden bg-espresso-3">
                 <SafeImage src={p.image} alt={p.alt} label={p.name} sizes="(min-width:768px) 50vw, 100vw" className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]" />

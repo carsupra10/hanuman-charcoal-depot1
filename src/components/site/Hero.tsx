@@ -55,7 +55,7 @@ export function Hero() {
         <div className="max-w-3xl">
           <p className="eyebrow animate-rise text-cream-text">Chennai · Established 1936</p>
           <h1 id="hero-title" className="display-xl mt-6 animate-rise [animation-delay:120ms]">
-            Trusted since 1936.<br />Built across generations.
+            Built across<br />generations.
           </h1>
           <p className="mt-6 max-w-xl animate-rise text-base text-cream-text [animation-delay:240ms] sm:mt-7 sm:text-lg">
             Premium charcoal and industrial supplies, backed by three generations of experience and dependable distribution across Tamil Nadu.

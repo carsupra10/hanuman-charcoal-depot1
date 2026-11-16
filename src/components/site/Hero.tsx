@@ -51,7 +51,7 @@ export function Hero() {
         1936
       </span>
 
-      <div className="container-x relative flex flex-1 items-center pb-10 pt-24 sm:pb-14 sm:pt-32">
+      <div className="container-x relative flex flex-1 items-end pb-10 pt-24 sm:pb-14 sm:pt-32">
         <div className="max-w-3xl">
           <p className="eyebrow animate-rise text-cream-text">Chennai · Established 1936</p>
           <h1 id="hero-title" className="display-xl mt-6 animate-rise [animation-delay:120ms]">

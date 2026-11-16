@@ -47,9 +47,6 @@ export function Hero() {
         />
       )}
       <div className="absolute inset-0 bg-overlay-hero" aria-hidden />
-      <span aria-hidden className="outline-text pointer-events-none absolute bottom-24 right-8 hidden select-none font-display text-[16rem] font-bold leading-none xl:block">
-        1936
-      </span>
 
       <div className="container-x relative flex flex-1 items-end pb-6 pt-24 max-[359px]:pt-16 sm:pb-8 sm:pt-32">
         <div className="max-w-3xl">

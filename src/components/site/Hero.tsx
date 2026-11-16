@@ -51,16 +51,16 @@ export function Hero() {
         1936
       </span>
 
-      <div className="container-x relative flex flex-1 items-end pb-10 pt-24 sm:pb-14 sm:pt-32">
+      <div className="container-x relative flex flex-1 items-end pb-10 pt-24 max-[359px]:pt-16 sm:pb-14 sm:pt-32">
         <div className="max-w-3xl">
           <p className="eyebrow animate-rise text-cream-text">Chennai · Established 1936</p>
-          <h1 id="hero-title" className="display-xl mt-6 animate-rise [animation-delay:120ms]">
+          <h1 id="hero-title" className="display-xl mt-6 animate-rise [animation-delay:120ms] max-[359px]:mt-4">
             Built across<br />generations.
           </h1>
-          <p className="mt-6 max-w-xl animate-rise text-base text-cream-text [animation-delay:240ms] sm:mt-7 sm:text-lg">
+          <p className="mt-6 max-w-xl animate-rise text-base text-cream-text [animation-delay:240ms] max-[359px]:mt-4 max-[359px]:text-sm sm:mt-7 sm:text-lg">
             Premium charcoal and industrial supplies, backed by three generations of experience and dependable distribution across Tamil Nadu.
           </p>
-          <div className="mt-8 flex flex-col items-start gap-5 animate-rise [animation-delay:360ms] sm:mt-10 sm:flex-row sm:items-center sm:gap-8">
+          <div className="mt-8 flex flex-col items-start gap-5 animate-rise [animation-delay:360ms] max-[359px]:mt-6 max-[359px]:gap-4 sm:mt-10 sm:flex-row sm:items-center sm:gap-8">
             <a href="#products" className="bg-primary px-7 py-4 font-semibold text-primary-foreground transition-opacity hover:opacity-85">Explore Products</a>
             <a href="#enquiry" className="font-semibold underline decoration-1 underline-offset-8 hover:decoration-2">Request a Bulk Quote</a>
           </div>

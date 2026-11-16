@@ -29,7 +29,7 @@ export function Hero() {
   };
 
   return (
-    <section id="top" className="relative flex min-h-[90svh] flex-col overflow-hidden bg-espresso" aria-labelledby="hero-title">
+    <section id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-espresso" aria-labelledby="hero-title">
       <img src={media.heroPoster} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
       {!reduced && (
         <video
@@ -51,7 +51,7 @@ export function Hero() {
         1936
       </span>
 
-      <div className="container-x relative flex flex-1 items-end pb-10 pt-24 max-[359px]:pt-16 sm:pb-14 sm:pt-32">
+      <div className="container-x relative flex flex-1 items-end pb-6 pt-24 max-[359px]:pt-16 sm:pb-8 sm:pt-32">
         <div className="max-w-3xl">
           <p className="eyebrow animate-rise text-cream-text">Chennai · Established 1936</p>
           <h1 id="hero-title" className="display-xl mt-6 animate-rise [animation-delay:120ms] max-[359px]:mt-4">

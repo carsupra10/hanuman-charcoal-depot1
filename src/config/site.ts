@@ -26,6 +26,7 @@ export const business = {
  */
 import logoHorizontal from "@/assets/hanuman-logo-horizontal-dark.png.asset.json";
 import logoStacked from "@/assets/hanuman-logo-stacked-dark.png.asset.json";
+import galleryPoster from "@/assets/gallery-video-poster.jpg.asset.json";
 
 export const logo = {
   src: logoHorizontal.url,
@@ -48,6 +49,9 @@ const PX = "https://images.pexels.com/photos";
 export const media = {
   heroVideo: `${HOC}/videos/c/vp/0ebb4b920f144f4e9508c3f267ed6d37/0ebb4b920f144f4e9508c3f267ed6d37.HD-1080p-7.2Mbps-21390205.mp4?v=0`,
   heroPoster: `${HOC}/files/preview_images/0ebb4b920f144f4e9508c3f267ed6d37.thumbnail.0000000000_1600x.jpg?v=1701385795`,
+  // Depot walkthrough (owned by Hanuman, hosted on Cloudinary)
+  galleryVideo: "https://res.cloudinary.com/lzuksfnj/video/upload/WhatsApp_Video_2026-11-17_at_16.26.40.mp4",
+  galleryPoster: galleryPoster.url,
   // Glowing lump charcoal (source: houseofcharcoal.co.uk "HoC_Food-0256")
   charcoalLighting: (w: number) => `${HOC}/files/HoC_Food-0256.jpg?v=1709591929&width=${w}`,
   // Charred split logs (source file "Rawcharcoal")
@@ -123,5 +127,6 @@ export const nav = [
   { label: "Our Story", href: "#story" },
   { label: "Products", href: "#products" },
   { label: "Industries", href: "#industries" },
+  { label: "Gallery", href: "#gallery" },
   { label: "Distribution", href: "#distribution" },
 ];

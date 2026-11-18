@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
-import { Commitment, Distribution, Heritage, ImageBreak, Industries, Products, WhyHanuman } from "@/components/site/Sections";
+import { Commitment, Distribution, Gallery, Heritage, ImageBreak, Industries, Products, WhyHanuman } from "@/components/site/Sections";
 import { Enquiry } from "@/components/site/Enquiry";
 import { Footer } from "@/components/site/Footer";
 import { business, contact, products } from "@/config/site";
@@ -67,6 +67,7 @@ function Index() {
         <Heritage />
         <Products onEnquire={onEnquire} />
         <Industries />
+        <Gallery />
         <ImageBreak />
         <Distribution />
         <WhyHanuman />

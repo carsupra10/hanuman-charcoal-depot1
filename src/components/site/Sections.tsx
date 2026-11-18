@@ -102,6 +102,41 @@ export function Industries() {
   );
 }
 
+export function Gallery() {
+  return (
+    <section id="gallery" className="section-y bg-espresso" aria-labelledby="gallery-title">
+      <div className="container-x">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="eyebrow text-cream-text">Gallery</p>
+            <h2 id="gallery-title" className="display-lg mt-5">From wood<br />to charcoal.</h2>
+          </div>
+          <p className="max-w-sm text-cream-text">
+            A short look at how our charcoal is made — wood stacked into mounds, burned slow, then cooled and quenched at our yards.
+          </p>
+        </div>
+
+        <figure className="mx-auto mt-14 w-full max-w-4xl border border-line-dark bg-espresso-3">
+          <video
+            className="block h-auto w-full bg-black"
+            src={media.galleryVideo}
+            poster={media.galleryPoster}
+            controls
+            playsInline
+            preload="none"
+          >
+            Your browser does not support the video tag.
+          </video>
+          <figcaption className="flex flex-wrap items-baseline justify-between gap-3 border-t border-line-dark px-5 py-4">
+            <span className="font-display text-lg font-semibold uppercase tracking-wide text-cream">Inside the depot</span>
+            <span className="eyebrow text-cream-text">2 min 52 sec</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 export function ImageBreak() {
   return (
     <section className="relative flex min-h-[70vh] items-end overflow-hidden bg-espresso" aria-labelledby="break-title">

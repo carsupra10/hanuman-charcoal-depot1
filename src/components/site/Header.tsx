@@ -42,7 +42,7 @@ export function Header() {
     >
       <div className="container-x flex h-[72px] items-center justify-between gap-6">
         <a href="#top" className="flex min-w-0 items-center gap-2 leading-none sm:gap-3" aria-label="Hanuman Charcoal Depot, home">
-          <span className="rounded-sm bg-foreground px-2 py-1">
+          <span>
             <img src={logo.src} alt={logo.alt} className="h-9 w-auto max-w-[200px] object-contain sm:h-11 sm:max-w-none" />
           </span>
         </a>

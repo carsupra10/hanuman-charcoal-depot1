@@ -24,8 +24,8 @@ export const business = {
  * Point `src` at an imported image or an asset pointer's `.url` to swap the logo
  * in without touching the header.
  */
-import logoHorizontal from "@/assets/hanuman-logo-horizontal.png.asset.json";
-import logoStacked from "@/assets/hanuman-logo-stacked.png.asset.json";
+import logoHorizontal from "@/assets/hanuman-logo-horizontal-dark.png.asset.json";
+import logoStacked from "@/assets/hanuman-logo-stacked-dark.png.asset.json";
 
 export const logo = {
   src: logoHorizontal.url,

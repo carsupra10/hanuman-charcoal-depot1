@@ -9,7 +9,7 @@ export function Footer() {
         <div className="mt-8 grid gap-10 border-t border-line-dark pt-10 md:grid-cols-[2fr_1fr_1fr]">
           <div>
             {logo.src && (
-              <img src={logo.src} alt={logo.alt} className="mb-4 h-14 w-14 object-contain" />
+              <span className="mb-4 inline-block rounded-sm bg-foreground p-3"><img src={logo.stackedSrc} alt={logo.alt} className="h-32 w-auto object-contain" /></span>
             )}
             <p className="font-display text-2xl font-bold tracking-[0.2em]">CHARCOAL DEPOT</p>
             <p className="mt-2 text-cream-text">{business.tagline}</p>

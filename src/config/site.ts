@@ -19,6 +19,16 @@ export const business = {
     "With yards strategically located across Tamil Nadu, we support efficient storage, seamless distribution, and timely delivery to meet our customers’ requirements.",
 };
 
+/**
+ * Brand mark. When `src` is empty the top bar falls back to the text wordmark.
+ * Point `src` at an imported image or an asset pointer's `.url` to swap the logo
+ * in without touching the header.
+ */
+export const logo = {
+  src: "",
+  alt: "Hanuman Charcoal Depot logo",
+};
+
 export const contact = {
   phone: "", // e.g. "+91 98765 43210"
   whatsapp: "", // digits incl. country code, e.g. "919876543210"

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { nav } from "@/config/site";
+import { logo, nav } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -42,6 +42,13 @@ export function Header() {
     >
       <div className="container-x flex h-[72px] items-center justify-between gap-6">
         <a href="#top" className="flex min-w-0 items-center gap-2 leading-none sm:gap-3" aria-label="Hanuman Charcoal Depot, home">
+          {logo.src && (
+            <img
+              src={logo.src}
+              alt={logo.alt}
+              className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11"
+            />
+          )}
           <span className="flex min-w-0 flex-col">
             <span className="font-display text-xl font-bold tracking-wide sm:text-2xl">HANUMAN</span>
             <span className="font-display text-[0.6rem] font-semibold tracking-[0.18em] text-cream-text sm:text-xs sm:tracking-[0.2em]">CHARCOAL DEPOT</span>

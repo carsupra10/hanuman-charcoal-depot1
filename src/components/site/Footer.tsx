@@ -1,4 +1,4 @@
-import { business, contact, nav } from "@/config/site";
+import { business, contact, logo, nav } from "@/config/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -8,6 +8,9 @@ export function Footer() {
         <p aria-hidden className="font-display text-[clamp(4.5rem,18vw,15rem)] font-bold leading-[0.8]">HANUMAN</p>
         <div className="mt-8 grid gap-10 border-t border-line-dark pt-10 md:grid-cols-[2fr_1fr_1fr]">
           <div>
+            {logo.src && (
+              <img src={logo.src} alt={logo.alt} className="mb-4 h-14 w-14 object-contain" />
+            )}
             <p className="font-display text-2xl font-bold tracking-[0.2em]">CHARCOAL DEPOT</p>
             <p className="mt-2 text-cream-text">{business.tagline}</p>
           </div>

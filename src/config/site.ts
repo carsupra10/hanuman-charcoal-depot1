@@ -24,13 +24,10 @@ export const business = {
  * Point `src` at an imported image or an asset pointer's `.url` to swap the logo
  * in without touching the header.
  */
-import logoHorizontal from "@/assets/hanuman-logo-horizontal-dark.png.asset.json";
-import logoStacked from "@/assets/hanuman-logo-stacked-dark.png.asset.json";
-import galleryPoster from "@/assets/gallery-video-poster.jpg.asset.json";
 
 export const logo = {
-  src: logoHorizontal.url,
-  stackedSrc: logoStacked.url,
+  src: "/hanuman-logo-horizontal-dark.png",
+  stackedSrc: "/hanuman-logo-stacked-dark.png",
   alt: "Hanuman Charcoal Depot logo",
 };
 
@@ -51,7 +48,7 @@ export const media = {
   heroPoster: `${HOC}/files/preview_images/0ebb4b920f144f4e9508c3f267ed6d37.thumbnail.0000000000_1600x.jpg?v=1701385795`,
   // Depot walkthrough (owned by Hanuman, hosted on Cloudinary)
   galleryVideo: "https://res.cloudinary.com/lzuksfnj/video/upload/WhatsApp_Video_2026-11-17_at_16.26.40.mp4",
-  galleryPoster: galleryPoster.url,
+  galleryPoster: "/gallery-video-poster.jpg",
   // Glowing lump charcoal (source: houseofcharcoal.co.uk "HoC_Food-0256")
   charcoalLighting: (w: number) => `${HOC}/files/HoC_Food-0256.jpg?v=1709591929&width=${w}`,
   // Charred split logs (source file "Rawcharcoal")

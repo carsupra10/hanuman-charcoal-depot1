@@ -122,8 +122,11 @@ export function Gallery() {
             src={media.galleryVideo}
             poster={media.galleryPoster}
             controls
+            autoPlay
+            muted
+            loop
             playsInline
-            preload="none"
+            preload="auto"
           >
             Your browser does not support the video tag.
           </video>

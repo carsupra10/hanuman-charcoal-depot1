@@ -8,6 +8,9 @@
  * publishing. Imagery is illustrative only, not Hanuman's facilities.
  */
 
+import emblemAsset from "@/assets/hanuman-emblem.png.asset.json";
+import fullLogoAsset from "@/assets/hanuman-logo-full.png.asset.json";
+
 export const business = {
   name: "Hanuman Charcoal Depot",
   established: 1936,
@@ -20,14 +23,15 @@ export const business = {
 };
 
 /**
- * Brand mark. When `src` is empty the top bar falls back to the text wordmark.
- * Point `src` at an imported image or an asset pointer's `.url` to swap the logo
- * in without touching the header.
+ * Brand mark, cut out of its white background so it sits straight on the dark
+ * site. `mark` is the Hanuman emblem alone — it goes in the top bar next to the
+ * name. `full` is the whole logo (name, product line, Since 1936) — it goes in
+ * the footer. Lettering is recoloured cream so it reads on espresso.
  */
 
 export const logo = {
-  src: "/hanuman-logo-horizontal-dark.png",
-  stackedSrc: "/hanuman-logo-stacked-dark.png",
+  mark: emblemAsset.url,
+  full: fullLogoAsset.url,
   alt: "Hanuman Charcoal Depot logo",
 };
 

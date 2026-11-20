@@ -8,10 +8,9 @@ export function Footer() {
         <p aria-hidden className="font-display text-[clamp(4.5rem,18vw,15rem)] font-bold leading-[0.8]">HANUMAN</p>
         <div className="mt-8 grid gap-10 border-t border-line-dark pt-10 md:grid-cols-[2fr_1fr_1fr]">
           <div>
-            {logo.src && (
-              <span className="mb-4 inline-block"><img src={logo.stackedSrc} alt={logo.alt} className="h-32 w-auto object-contain" /></span>
+            {logo.full && (
+              <span className="mb-4 inline-block"><img src={logo.full} alt={logo.alt} className="h-36 w-auto object-contain" /></span>
             )}
-            <p className="font-display text-2xl font-bold tracking-[0.2em]">CHARCOAL DEPOT</p>
             <p className="mt-2 text-cream-text">{business.tagline}</p>
           </div>
           <nav aria-label="Footer">

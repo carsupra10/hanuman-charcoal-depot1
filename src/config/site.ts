@@ -8,8 +8,6 @@
  * publishing. Imagery is illustrative only, not Hanuman's facilities.
  */
 
-import emblemAsset from "@/assets/hanuman-emblem.png.asset.json";
-import fullLogoAsset from "@/assets/hanuman-logo-full.png.asset.json";
 
 export const business = {
   name: "Hanuman Charcoal Depot",
@@ -30,8 +28,8 @@ export const business = {
  */
 
 export const logo = {
-  mark: emblemAsset.url,
-  full: fullLogoAsset.url,
+  mark: "/hanuman-emblem.png",
+  full: "/hanuman-logo-full.png",
   alt: "Hanuman Charcoal Depot logo",
 };
 

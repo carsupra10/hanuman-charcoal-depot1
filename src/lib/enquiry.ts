@@ -58,3 +58,8 @@ export function formatEnquiry(e: Enquiry) {
     line("Message", e.message)
   ).trim();
 }
+
+export function createWhatsAppEnquiryUrl(e: Enquiry, phone: string) {
+  const recipient = phone.replace(/\D/g, "");
+  return `https://wa.me/${recipient}?text=${encodeURIComponent(formatEnquiry(e))}`;
+}

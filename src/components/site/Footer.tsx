@@ -21,9 +21,13 @@ export function Footer() {
             </ul>
           </nav>
           <ul className="space-y-3 text-cream-text">
-            {contact.phone && <li><a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a></li>}
+            {contact.landline && <li><a href={`tel:${contact.landline.replace(/[^\d+]/g, "")}`}>Landline: {contact.landline}</a></li>}
+            {contact.phone && <li><a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>Main: {contact.phone}</a></li>}
+            {contact.alternatePhone && <li><a href={`tel:${contact.alternatePhone.replace(/[^\d+]/g, "")}`}>Mobile: {contact.alternatePhone}</a></li>}
+            {contact.whatsapp && <li><a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp enquiries</a></li>}
             {contact.email && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
             {contact.address && <li>{contact.address}</li>}
+            <li>GSTIN: {business.gstin}</li>
             <li>Chennai, Tamil Nadu</li>
           </ul>
         </div>

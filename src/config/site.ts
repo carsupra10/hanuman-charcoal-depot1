@@ -12,6 +12,7 @@
 export const business = {
   name: "Hanuman Charcoal Depot",
   established: 1936,
+  gstin: "33AAMFH0755P1ZZ",
   tagline: "Since 1936 — Three Generations of Trust & Excellence",
   positioning: "Chennai’s Trusted Name in Charcoal and Industrial Supplies",
   description:
@@ -34,11 +35,12 @@ export const logo = {
 };
 
 export const contact = {
-  phone: "", // e.g. "+91 98765 43210"
-  whatsapp: "", // digits incl. country code, e.g. "919876543210"
+  landline: "044-25354243",
+  phone: "9840183050",
+  alternatePhone: "9444366806",
+  whatsapp: "919840183050",
   email: "",
   address: "",
-  formEndpoint: "", // POST JSON endpoint; when empty the form offers "Copy Enquiry"
   siteUrl: "", // e.g. "https://hanumancharcoal.in"
 };
 

@@ -1,22 +1,16 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { contact, productOptions } from "@/config/site";
-import { emptyEnquiry, formatEnquiry, validateEnquiry, type Enquiry as E, type EnquiryErrors } from "@/lib/enquiry";
+import { createWhatsAppEnquiryUrl, emptyEnquiry, validateEnquiry, type Enquiry as E, type EnquiryErrors } from "@/lib/enquiry";
 
 type Status =
   | { kind: "idle" }
-  | { kind: "copied" }
-  | { kind: "copyFailed"; text: string }
-  | { kind: "sending" }
-  | { kind: "sent" }
-  | { kind: "error" };
+  | { kind: "whatsapp"; url: string };
 
 export function Enquiry({ selected, selectNonce }: { selected: string; selectNonce: number }) {
   const [v, setV] = useState<E>(emptyEnquiry);
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
-  const hasEndpoint = Boolean(contact.formEndpoint);
-
   useEffect(() => {
     if (selected) {
       setV((s) => ({ ...s, product: selected }));
@@ -39,28 +33,14 @@ export function Enquiry({ selected, selectNonce }: { selected: string; selectNon
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    if (hasEndpoint) {
-      setStatus({ kind: "sending" });
-      try {
-        const res = await fetch(contact.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(v) });
-        if (!res.ok) throw new Error(String(res.status));
-        setStatus({ kind: "sent" });
-        setV(emptyEnquiry);
-      } catch {
-        setStatus({ kind: "error" });
-      }
-      return;
-    }
-    const text = formatEnquiry(v);
-    try {
-      await navigator.clipboard.writeText(text);
-      setStatus({ kind: "copied" });
-    } catch {
-      setStatus({ kind: "copyFailed", text });
-    }
+    const url = createWhatsAppEnquiryUrl(v, contact.whatsapp);
+    window.open(url, "_blank", "noopener,noreferrer");
+    setStatus({ kind: "whatsapp", url });
   }
 
   const phoneOk = contact.phone.replace(/\D/g, "").length >= 7;
+  const alternatePhoneOk = contact.alternatePhone.replace(/\D/g, "").length >= 7;
+  const landlineOk = contact.landline.replace(/\D/g, "").length >= 7;
   const waOk = /^\d{8,15}$/.test(contact.whatsapp);
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email);
 
@@ -71,10 +51,12 @@ export function Enquiry({ selected, selectNonce }: { selected: string; selectNon
           <p className="eyebrow text-ink-soft">Bulk & Wholesale Enquiries</p>
           <h2 id="enq-title" className="display-md mt-5">Let’s discuss your supply requirements.</h2>
           <p className="mt-6 max-w-md text-ink-soft">Tell us which product you need, the quantity, and where it should be delivered — we’ll get back to you with the details.</p>
-          {(phoneOk || waOk || emailOk || contact.address) && (
+          {(phoneOk || alternatePhoneOk || landlineOk || waOk || emailOk || contact.address) && (
             <ul className="mt-10 space-y-3 border-t border-line-light pt-8">
-              {phoneOk && <li><a className="font-semibold underline-offset-4 hover:underline" href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a></li>}
-              {waOk && <li><a className="font-semibold underline-offset-4 hover:underline" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp</a></li>}
+              {landlineOk && <li><span className="mr-2 text-ink-soft">Landline</span><a className="font-semibold underline-offset-4 hover:underline" href={`tel:${contact.landline.replace(/[^\d+]/g, "")}`}>{contact.landline}</a></li>}
+              {phoneOk && <li><span className="mr-2 text-ink-soft">Main</span><a className="font-semibold underline-offset-4 hover:underline" href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a></li>}
+              {alternatePhoneOk && <li><span className="mr-2 text-ink-soft">Mobile</span><a className="font-semibold underline-offset-4 hover:underline" href={`tel:${contact.alternatePhone.replace(/[^\d+]/g, "")}`}>{contact.alternatePhone}</a></li>}
+              {waOk && <li><a className="font-semibold underline-offset-4 hover:underline" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp enquiries</a></li>}
               {emailOk && <li><a className="font-semibold underline-offset-4 hover:underline" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
               {contact.address && <li className="text-ink-soft">{contact.address}</li>}
             </ul>
@@ -111,23 +93,13 @@ export function Enquiry({ selected, selectNonce }: { selected: string; selectNon
           </Field>
 
           <div className="sm:col-span-2">
-            <button type="submit" disabled={status.kind === "sending"} className="min-h-12 bg-ink px-8 py-4 font-semibold text-paper transition-opacity hover:opacity-85 disabled:opacity-60">
-              {hasEndpoint ? (status.kind === "sending" ? "Sending…" : "Send Enquiry") : "Copy Enquiry"}
+            <button type="submit" className="min-h-12 bg-ink px-8 py-4 font-semibold text-paper transition-opacity hover:opacity-85">
+              Send Enquiry on WhatsApp
             </button>
-            {!hasEndpoint && status.kind === "idle" && (
-              <p className="mt-4 text-sm text-ink-soft">Online sending isn’t set up yet. This copies your enquiry so you can paste it into a message to us.</p>
-            )}
+            {status.kind === "idle" && <p className="mt-4 text-sm text-ink-soft">WhatsApp opens with your enquiry ready. Tap Send in WhatsApp to deliver it.</p>}
             <div aria-live="polite" className="mt-4 text-sm">
-              {status.kind === "copied" && <p>Enquiry copied to your clipboard. <strong>It has not been sent</strong> — please paste it into a message to Hanuman Charcoal Depot.</p>}
-              {status.kind === "sent" && <p>Thank you — your enquiry was received.</p>}
-              {status.kind === "error" && <p className="text-error-light">Your enquiry could not be sent. Your details are kept — please try again.</p>}
+              {status.kind === "whatsapp" && <p>WhatsApp opened with your enquiry. It is not sent until you tap Send there. <a className="font-semibold underline" href={status.url} target="_blank" rel="noopener noreferrer">Open WhatsApp</a></p>}
             </div>
-            {status.kind === "copyFailed" && (
-              <div className="mt-2">
-                <p className="text-sm">Copying wasn’t allowed by your browser. Select the text below and copy it manually. It has not been sent.</p>
-                <textarea readOnly value={status.text} rows={8} aria-label="Enquiry summary" onFocus={(e) => e.currentTarget.select()} className="mt-3 w-full border border-line-light p-3 font-mono text-sm" />
-              </div>
-            )}
           </div>
         </form>
       </div>

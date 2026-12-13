@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { contact, productOptions } from "@/config/site";
 import {
+  createGeneralWhatsAppUrl,
   createWhatsAppEnquiryUrl,
   emptyEnquiry,
   validateEnquiry,
@@ -84,7 +85,7 @@ export function Enquiry({
                   <span className="mr-2 text-ink-soft">WhatsApp / Main</span>
                   <a
                     className="font-semibold underline-offset-4 hover:underline"
-                    href={`https://wa.me/${contact.whatsapp}`}
+                    href={createGeneralWhatsAppUrl(contact.whatsapp)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

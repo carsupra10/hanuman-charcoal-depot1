@@ -1,12 +1,30 @@
 import { describe, expect, it } from "vitest";
 import { business, contact } from "@/config/site";
-import { createWhatsAppEnquiryUrl, emptyEnquiry, formatEnquiry, validateEnquiry } from "@/lib/enquiry";
+import {
+  createGeneralWhatsAppUrl,
+  createProductWhatsAppUrl,
+  createWhatsAppEnquiryUrl,
+  emptyEnquiry,
+  formatEnquiry,
+  validateEnquiry,
+} from "@/lib/enquiry";
 
-const ok = { ...emptyEnquiry, name: "Ravi", phone: "+91 98765 43210", product: "BBQ Charcoal", city: "Chennai" };
+const ok = {
+  ...emptyEnquiry,
+  name: "Ravi",
+  phone: "+91 98765 43210",
+  product: "BBQ Charcoal",
+  city: "Chennai",
+};
 
 describe("enquiry validation", () => {
   it("requires name, phone, product and city", () => {
-    expect(Object.keys(validateEnquiry(emptyEnquiry)).sort()).toEqual(["city", "name", "phone", "product"]);
+    expect(Object.keys(validateEnquiry(emptyEnquiry)).sort()).toEqual([
+      "city",
+      "name",
+      "phone",
+      "product",
+    ]);
   });
   it("accepts a complete enquiry with no email", () => {
     expect(validateEnquiry(ok)).toEqual({});
@@ -37,5 +55,15 @@ describe("enquiry validation", () => {
     expect(url.origin).toBe("https://wa.me");
     expect(url.pathname).toBe("/919840183050");
     expect(url.searchParams.get("text")).toBe(formatEnquiry(ok));
+  });
+  it("routes general calls to action to the supplied WhatsApp number", () => {
+    const url = new URL(createGeneralWhatsAppUrl(contact.whatsapp));
+    expect(url.pathname).toBe("/919840183050");
+    expect(url.searchParams.get("text")).toContain("bulk/wholesale supply");
+  });
+  it("prefills product-specific WhatsApp enquiries", () => {
+    const url = new URL(createProductWhatsAppUrl("Industrial Charcoal", contact.whatsapp));
+    expect(url.pathname).toBe("/919840183050");
+    expect(url.searchParams.get("text")).toContain("Product: Industrial Charcoal");
   });
 });

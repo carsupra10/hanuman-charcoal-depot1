@@ -59,7 +59,28 @@ export function formatEnquiry(e: Enquiry) {
   ).trim();
 }
 
-export function createWhatsAppEnquiryUrl(e: Enquiry, phone: string) {
+export function createWhatsAppUrl(message: string, phone: string) {
   const recipient = phone.replace(/\D/g, "");
-  return `https://wa.me/${recipient}?text=${encodeURIComponent(formatEnquiry(e))}`;
+  return `https://wa.me/${recipient}?text=${encodeURIComponent(message)}`;
+}
+
+export function createWhatsAppEnquiryUrl(e: Enquiry, phone: string) {
+  return createWhatsAppUrl(formatEnquiry(e), phone);
+}
+
+export function createProductWhatsAppUrl(product: string, phone: string) {
+  const message = [
+    "Hello Hanuman Charcoal Depot,",
+    "I would like to enquire about the following product:",
+    `Product: ${product}`,
+    "Please share the available grades, pricing, minimum order quantity and delivery options.",
+  ].join("\n");
+  return createWhatsAppUrl(message, phone);
+}
+
+export function createGeneralWhatsAppUrl(phone: string) {
+  return createWhatsAppUrl(
+    "Hello Hanuman Charcoal Depot, I would like to enquire about your products and bulk/wholesale supply. Please share more details.",
+    phone,
+  );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { logo, nav } from "@/config/site";
+import { contact, logo, nav } from "@/config/site";
+import { createGeneralWhatsAppUrl } from "@/lib/enquiry";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -41,21 +42,35 @@ export function Header() {
       )}
     >
       <div className="container-x flex h-[72px] items-center justify-between gap-6">
-        <a href="#top" className="flex min-w-0 items-center gap-2 leading-none sm:gap-3" aria-label="Hanuman Charcoal Depot, home">
+        <a
+          href="#top"
+          className="flex min-w-0 items-center gap-2 leading-none sm:gap-3"
+          aria-label="Hanuman Charcoal Depot, home"
+        >
           <img src={logo.full} alt={logo.alt} className="h-16 w-auto object-contain" />
         </a>
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex gap-9">
             {nav.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="text-sm text-cream-text transition-colors hover:text-foreground">{n.label}</a>
+                <a
+                  href={n.href}
+                  className="text-sm text-cream-text transition-colors hover:text-foreground"
+                >
+                  {n.label}
+                </a>
               </li>
             ))}
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <a href="#enquiry" className="hidden bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-85 sm:inline-block">
-            Request a Quote
+          <a
+            href={createGeneralWhatsAppUrl(contact.whatsapp)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-85 sm:inline-block"
+          >
+            WhatsApp for a Quote
           </a>
           <button
             ref={btnRef}
@@ -71,16 +86,35 @@ export function Header() {
         </div>
       </div>
       {open && (
-        <div id="mobile-menu" ref={panelRef} className="h-[calc(100svh-72px)] border-t border-line-dark bg-espresso lg:hidden">
+        <div
+          id="mobile-menu"
+          ref={panelRef}
+          className="h-[calc(100svh-72px)] border-t border-line-dark bg-espresso lg:hidden"
+        >
           <nav aria-label="Mobile" className="container-x py-8">
             <ul className="flex flex-col">
-              {[...nav, { label: "Request a Quote", href: "#enquiry" }].map((n) => (
+              {[...nav, { label: "Enquiry", href: "#enquiry" }].map((n) => (
                 <li key={n.href} className="border-b border-line-dark">
-                  <a href={n.href} onClick={() => setOpen(false)} className="block py-5 font-display text-4xl font-bold uppercase">
+                  <a
+                    href={n.href}
+                    onClick={() => setOpen(false)}
+                    className="block py-5 font-display text-4xl font-bold uppercase"
+                  >
                     {n.label}
                   </a>
                 </li>
               ))}
+              <li className="mt-8">
+                <a
+                  href={createGeneralWhatsAppUrl(contact.whatsapp)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex bg-primary px-6 py-4 text-sm font-semibold text-primary-foreground"
+                >
+                  WhatsApp for a Quote
+                </a>
+              </li>
             </ul>
           </nav>
         </div>

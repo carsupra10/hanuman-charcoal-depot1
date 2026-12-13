@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { contact, productOptions } from "@/config/site";
 import {
-  createGeneralWhatsAppUrl,
   createWhatsAppEnquiryUrl,
   emptyEnquiry,
   validateEnquiry,
@@ -64,8 +63,7 @@ export function Enquiry({
             Let’s discuss your supply requirements.
           </h2>
           <p className="mt-6 max-w-md text-ink-soft">
-            Share your product, quantity and delivery location. Submit the form to open WhatsApp
-            with your enquiry ready to send.
+            Share your product, quantity and delivery location. We’ll receive your enquiry directly.
           </p>
           {(phoneOk || alternatePhoneOk || landlineOk || waOk || emailOk || contact.address) && (
             <ul className="mt-10 space-y-3 border-t border-line-light pt-8">
@@ -82,38 +80,21 @@ export function Enquiry({
               )}
               {phoneOk && (
                 <li>
-                  <span className="mr-2 text-ink-soft">WhatsApp / Main</span>
                   <a
                     className="font-semibold underline-offset-4 hover:underline"
-                    href={createGeneralWhatsAppUrl(contact.whatsapp)}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
                   >
                     {contact.phone}
                   </a>
-                </li>
-              )}
-              {alternatePhoneOk && (
-                <li>
-                  <span className="mr-2 text-ink-soft">Alternate mobile</span>
-                  <a
-                    className="font-semibold underline-offset-4 hover:underline"
-                    href={`tel:${contact.alternatePhone.replace(/[^\d+]/g, "")}`}
-                  >
-                    {contact.alternatePhone}
-                  </a>
-                </li>
-              )}
-              {waOk && (
-                <li>
-                  <a
-                    className="font-semibold underline-offset-4 hover:underline"
-                    href={createWhatsAppEnquiryUrl(emptyEnquiry, contact.whatsapp)}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    WhatsApp enquiries
-                  </a>
+                  {alternatePhoneOk && ", "}
+                  {alternatePhoneOk && (
+                    <a
+                      className="font-semibold underline-offset-4 hover:underline"
+                      href={`tel:${contact.alternatePhone.replace(/[^\d+]/g, "")}`}
+                    >
+                      {contact.alternatePhone}
+                    </a>
+                  )}
                 </li>
               )}
               {emailOk && (
@@ -239,24 +220,24 @@ export function Enquiry({
               type="submit"
               className="min-h-12 bg-ink px-8 py-4 font-semibold text-paper transition-opacity hover:opacity-85"
             >
-              Send Enquiry on WhatsApp
+              Send Enquiry
             </button>
             {status.kind === "idle" && (
               <p className="mt-4 text-sm text-ink-soft">
-                WhatsApp opens with your enquiry ready. Tap Send in WhatsApp to deliver it.
+                Your enquiry will open in your messaging app, ready to send.
               </p>
             )}
             <div aria-live="polite" className="mt-4 text-sm">
               {status.kind === "whatsapp" && (
                 <p>
-                  WhatsApp opened with your enquiry. It is not sent until you tap Send there.{" "}
+                  Your enquiry is ready. Tap Send to deliver it.{" "}
                   <a
                     className="font-semibold underline"
                     href={status.url}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Open WhatsApp
+                    Continue
                   </a>
                 </p>
               )}

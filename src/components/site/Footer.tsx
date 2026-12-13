@@ -1,5 +1,4 @@
 import { business, contact, logo, nav } from "@/config/site";
-import { createGeneralWhatsAppUrl } from "@/lib/enquiry";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -42,25 +41,13 @@ export function Footer() {
             )}
             {contact.phone && (
               <li>
-                <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>Main: {contact.phone}</a>
-              </li>
-            )}
-            {contact.alternatePhone && (
-              <li>
-                <a href={`tel:${contact.alternatePhone.replace(/[^\d+]/g, "")}`}>
-                  Mobile: {contact.alternatePhone}
-                </a>
-              </li>
-            )}
-            {contact.whatsapp && (
-              <li>
-                <a
-                  href={createGeneralWhatsAppUrl(contact.whatsapp)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  WhatsApp enquiries
-                </a>
+                <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a>
+                {contact.alternatePhone && ", "}
+                {contact.alternatePhone && (
+                  <a href={`tel:${contact.alternatePhone.replace(/[^\d+]/g, "")}`}>
+                    {contact.alternatePhone}
+                  </a>
+                )}
               </li>
             )}
             {contact.email && (

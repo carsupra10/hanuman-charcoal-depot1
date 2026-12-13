@@ -8,7 +8,6 @@
  * publishing. Imagery is illustrative only, not Hanuman's facilities.
  */
 
-
 export const business = {
   name: "Hanuman Charcoal Depot",
   established: 1936,
@@ -51,7 +50,8 @@ export const media = {
   heroVideo: `${HOC}/videos/c/vp/0ebb4b920f144f4e9508c3f267ed6d37/0ebb4b920f144f4e9508c3f267ed6d37.HD-1080p-7.2Mbps-21390205.mp4?v=0`,
   heroPoster: `${HOC}/files/preview_images/0ebb4b920f144f4e9508c3f267ed6d37.thumbnail.0000000000_1600x.jpg?v=1701385795`,
   // Depot walkthrough (owned by Hanuman, hosted on Cloudinary)
-  galleryVideo: "https://res.cloudinary.com/lzuksfnj/video/upload/WhatsApp_Video_2026-11-17_at_16.26.40.mp4",
+  galleryVideo:
+    "https://res.cloudinary.com/lzuksfnj/video/upload/WhatsApp_Video_2026-11-17_at_16.26.40.mp4",
   galleryPoster: "/gallery-video-poster.jpg",
   // Glowing lump charcoal (source: houseofcharcoal.co.uk "HoC_Food-0256")
   charcoalLighting: (w: number) => `${HOC}/files/HoC_Food-0256.jpg?v=1709591929&width=${w}`,
@@ -77,19 +77,22 @@ export type Product = {
 export const products: Product[] = [
   {
     name: "Firewood Charcoal",
-    description: "Traditional wood charcoal for steady, long-burning heat in kitchens and commercial cooking.",
+    description:
+      "Traditional wood charcoal for steady, long-burning heat in kitchens and commercial cooking.",
     image: media.charredLogs,
     alt: "Close-up of charred split logs of wood charcoal",
   },
   {
     name: "BBQ Charcoal",
-    description: "Lump charcoal suited to grills, tandoors and barbecue cooking for hotels and restaurants.",
+    description:
+      "Lump charcoal suited to grills, tandoors and barbecue cooking for hotels and restaurants.",
     image: media.charcoalLighting,
     alt: "Lumps of charcoal glowing orange in a grill",
   },
   {
     name: "Industrial Charcoal",
-    description: "Charcoal supplied in bulk for industrial processes, metal recycling and electrical earthing.",
+    description:
+      "Charcoal supplied in bulk for industrial processes, metal recycling and electrical earthing.",
     image: media.charcoalLumps,
     alt: "A pile of black charcoal lumps",
   },
@@ -101,7 +104,8 @@ export const products: Product[] = [
   },
   {
     name: "Industrial Salt",
-    description: "Salt supplied as an industrial raw material, including for electrical earthing applications.",
+    description:
+      "Salt supplied as an industrial raw material, including for electrical earthing applications.",
     image: media.salt,
     alt: "Mounds of salt beside evaporation ponds",
   },

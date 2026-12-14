@@ -64,6 +64,17 @@ export function Footer() {
           <p>
             © {year} {business.name}. All rights reserved.
           </p>
+          <p>
+            Designed by The SOVO,{" "}
+            <a
+              href="https://strucureo.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground"
+            >
+              Maintenance &amp; Security by Strucureo
+            </a>
+          </p>
           <nav aria-label="Legal" className="flex gap-5">
             <a href="/privacy" className="hover:text-foreground">
               Privacy

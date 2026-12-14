@@ -30,3 +30,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated from VITE_SITE_URL during production builds
+/public/sitemap.xml
+
+# Playwright output
+/playwright-report/
+/test-results/
+/blob-report/

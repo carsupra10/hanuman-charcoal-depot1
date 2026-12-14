@@ -5,6 +5,8 @@ import {
   createProductWhatsAppUrl,
   createWhatsAppEnquiryUrl,
   emptyEnquiry,
+  isValidEmail,
+  isValidPhone,
   formatEnquiry,
   validateEnquiry,
 } from "@/lib/enquiry";
@@ -34,6 +36,17 @@ describe("enquiry validation", () => {
   });
   it("rejects too-short phone numbers", () => {
     expect(validateEnquiry({ ...ok, phone: "123" }).phone).toBeDefined();
+  });
+  it("rejects phone numbers containing letters or more than 15 digits", () => {
+    expect(isValidPhone("call-me-1234567")).toBe(false);
+    expect(isValidPhone("1234567890123456")).toBe(false);
+  });
+  it("accepts international phone formats", () => {
+    expect(isValidPhone("+91 98765 43210")).toBe(true);
+  });
+  it("validates email addresses", () => {
+    expect(isValidEmail("buyer@example.com")).toBe(true);
+    expect(isValidEmail("buyer@invalid")).toBe(false);
   });
   it("uses the supplied landline number", () => {
     expect(contact.landline).toBe("044-25354243");

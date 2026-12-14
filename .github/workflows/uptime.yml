@@ -1,0 +1,27 @@
+name: Website Uptime Check
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: ${{ vars.VITE_SITE_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check homepage and security headers
+        env:
+          SITE_URL: ${{ vars.VITE_SITE_URL }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 3 --retry-delay 5 "$SITE_URL/" -o /tmp/home.html
+          grep -qi 'Hanuman Charcoal Depot' /tmp/home.html
+          curl --fail --silent --show-error "$SITE_URL/privacy" -o /dev/null
+          curl --fail --silent --show-error "$SITE_URL/terms" -o /dev/null
+          headers="$(curl --fail --silent --show-error -I "$SITE_URL/")"
+          printf '%s' "$headers" | grep -qi '^strict-transport-security:'
+          printf '%s' "$headers" | grep -qi '^content-security-policy:'

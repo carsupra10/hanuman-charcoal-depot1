@@ -85,7 +85,7 @@ export function Products() {
                   src={p.image}
                   alt={p.alt}
                   label=""
-                  widths={[320, 480]}
+                  widths={[640]}
                   sizes="140px"
                   className="h-full w-full"
                 />
@@ -209,7 +209,7 @@ export function ImageBreak() {
         src={media.charcoalLighting}
         alt="Charcoal glowing in a grill"
         label=""
-        widths={[800, 1600, 2400]}
+        widths={[640, 1066, 1600]}
         className="absolute inset-0 h-full w-full object-[center_40%]"
       />
       <div className="absolute inset-0 bg-overlay-break" aria-hidden />

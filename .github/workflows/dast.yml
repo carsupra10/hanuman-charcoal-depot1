@@ -1,0 +1,27 @@
+name: OWASP ZAP Baseline Scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Public staging or production HTTPS URL
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  zap-baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate target URL
+        env:
+          TARGET_URL: ${{ inputs.target }}
+        run: |
+          node -e 'const u = new URL(process.env.TARGET_URL); if (u.protocol !== "https:") process.exit(1)'
+      - name: Passive DAST baseline scan
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: ${{ inputs.target }}
+          cmd_options: "-a -m 5"

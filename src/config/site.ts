@@ -1,11 +1,10 @@
 /**
- * Central configuration: business facts, contact details, products, media.
- * Unknown values are intentionally empty — UI hides anything not configured.
- *
- * MEDIA SOURCES (developer note): images/video marked "houseofcharcoal.co.uk"
- * were extracted from that reference site and pexels.com. Public availability
- * does not grant reuse permission — replace with owned/licensed media before
- * publishing. Imagery is illustrative only, not Hanuman's facilities.
+ * Central configuration: business facts, contact details, products and media.
+ * Unknown business values remain empty until the owner supplies them.
+ * Product photos are Pexels-licensed and self-hosted; see ASSET_CREDITS.md.
+ * The depot video/poster are business-provided media and still require owner
+ * confirmation of publication and any identifiable third-party permissions.
+ * All product imagery is illustrative, not a representation of depot stock.
  */
 
 export const business = {
@@ -40,31 +39,27 @@ export const contact = {
   whatsapp: "919840183050",
   email: "",
   address: "",
-  siteUrl: "", // e.g. "https://hanumancharcoal.in"
+  siteUrl: (import.meta.env["VITE_SITE_URL"] ?? "").trim().replace(/\/+$/, ""),
 };
 
-const HOC = "https://houseofcharcoal.co.uk/cdn/shop";
-const PX = "https://images.pexels.com/photos";
+const localImage = (name: string) => (width: number) => `/images/${name}-${width}.webp`;
 
 export const media = {
-  heroVideo: `${HOC}/videos/c/vp/0ebb4b920f144f4e9508c3f267ed6d37/0ebb4b920f144f4e9508c3f267ed6d37.HD-1080p-7.2Mbps-21390205.mp4?v=0`,
-  heroPoster: `${HOC}/files/preview_images/0ebb4b920f144f4e9508c3f267ed6d37.thumbnail.0000000000_1600x.jpg?v=1701385795`,
-  // Depot walkthrough (owned by Hanuman, hosted on Cloudinary)
+  // Restored original hero media references.
+  heroVideo:
+    "https://houseofcharcoal.co.uk/cdn/shop/videos/c/vp/0ebb4b920f144f4e9508c3f267ed6d37/0ebb4b920f144f4e9508c3f267ed6d37.HD-1080p-7.2Mbps-21390205.mp4?v=0",
+  heroPoster:
+    "https://houseofcharcoal.co.uk/cdn/shop/files/preview_images/0ebb4b920f144f4e9508c3f267ed6d37.thumbnail.0000000000_1600x.jpg?v=1701385795",
   galleryVideo:
     "https://res.cloudinary.com/lzuksfnj/video/upload/WhatsApp_Video_2026-11-17_at_16.26.40.mp4",
   galleryPoster: "/gallery-video-poster.jpg",
-  // Glowing lump charcoal (source: houseofcharcoal.co.uk "HoC_Food-0256")
-  charcoalLighting: (w: number) => `${HOC}/files/HoC_Food-0256.jpg?v=1709591929&width=${w}`,
-  // Charred split logs (source file "Rawcharcoal")
-  charredLogs: (w: number) => `${HOC}/files/Rawcharcoal.jpg?v=1783951798&width=${w}`,
-  // Charcoal lumps on white (source file named "Birchwood_Pile" — actually charcoal)
-  charcoalLumps: (w: number) =>
-    `${HOC}/files/Birchwood_Pile_f0bddee5-ad3f-4493-a521-8cc69f9263a9.jpg?v=1714679522&width=${w}`,
-  firewood: (w: number) => `${PX}/1136464/pexels-photo-1136464.jpeg?auto=compress&w=${w}&q=80`,
-  briquettes: (w: number) =>
-    `${PX}/34547259/pexels-photo-34547259/free-photo-of-close-up-of-glowing-charcoal-briquettes.jpeg?auto=compress&w=${w}&q=80`,
-  salt: (w: number) =>
-    `${PX}/17241146/pexels-photo-17241146/free-photo-of-salt-evaporation-ponds.jpeg?auto=compress&w=${w}&q=80`,
+  // Responsive WebP product imagery is hosted locally. Source records: ASSET_CREDITS.md.
+  charcoalLighting: localImage("burning-charcoal"),
+  charredLogs: localImage("logs"),
+  charcoalLumps: localImage("charcoal-pile"),
+  firewood: localImage("firewood"),
+  briquettes: localImage("briquettes"),
+  salt: localImage("salt"),
 };
 
 export type Product = {
@@ -80,21 +75,21 @@ export const products: Product[] = [
     description:
       "Traditional wood charcoal for steady, long-burning heat in kitchens and commercial cooking.",
     image: media.charredLogs,
-    alt: "Close-up of charred split logs of wood charcoal",
+    alt: "Piled hardwood logs",
   },
   {
     name: "BBQ Charcoal",
     description:
       "Lump charcoal suited to grills, tandoors and barbecue cooking for hotels and restaurants.",
     image: media.charcoalLighting,
-    alt: "Lumps of charcoal glowing orange in a grill",
+    alt: "Burning charcoal and firewood in a grill",
   },
   {
     name: "Industrial Charcoal",
     description:
       "Charcoal supplied in bulk for industrial processes, metal recycling and electrical earthing.",
     image: media.charcoalLumps,
-    alt: "A pile of black charcoal lumps",
+    alt: "A pile of chopped black charcoal pieces",
   },
   {
     name: "Charcoal Briquettes",

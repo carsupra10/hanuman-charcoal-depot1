@@ -1,0 +1,30 @@
+name: Lighthouse Performance Audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Public HTTPS URL to audit
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate target URL
+        env:
+          TARGET_URL: ${{ inputs.url }}
+        run: |
+          node -e 'const u = new URL(process.env.TARGET_URL); if (u.protocol !== "https:") process.exit(1)'
+      - name: Run Lighthouse
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: ${{ inputs.url }}
+          runs: 3
+          uploadArtifacts: true
+          temporaryPublicStorage: false
+          settings: '{"preset":"desktop"}'

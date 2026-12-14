@@ -60,9 +60,19 @@ export function Footer() {
             <li>Chennai, Tamil Nadu</li>
           </ul>
         </div>
-        <p className="mt-16 text-sm text-cream-text">
-          © {year} {business.name}. All rights reserved.
-        </p>
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line-dark pt-6 text-sm text-cream-text">
+          <p>
+            © {year} {business.name}. All rights reserved.
+          </p>
+          <nav aria-label="Legal" className="flex gap-5">
+            <a href="/privacy" className="hover:text-foreground">
+              Privacy
+            </a>
+            <a href="/terms" className="hover:text-foreground">
+              Terms
+            </a>
+          </nav>
+        </div>
       </div>
     </footer>
   );

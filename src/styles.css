@@ -74,14 +74,29 @@
   --input: var(--line-dark);
   --ring: #ffffff;
 
-  --overlay-hero: linear-gradient(90deg, color-mix(in oklab, var(--espresso) 92%, transparent) 0%, color-mix(in oklab, var(--espresso) 70%, transparent) 45%, color-mix(in oklab, var(--espresso) 35%, transparent) 100%),
+  --overlay-hero:
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--espresso) 92%, transparent) 0%,
+      color-mix(in oklab, var(--espresso) 70%, transparent) 45%,
+      color-mix(in oklab, var(--espresso) 35%, transparent) 100%
+    ),
     linear-gradient(0deg, var(--espresso) 0%, transparent 35%);
-  --overlay-break: linear-gradient(0deg, color-mix(in oklab, var(--espresso) 85%, transparent), color-mix(in oklab, var(--espresso) 45%, transparent));
+  --overlay-break: linear-gradient(
+    0deg,
+    color-mix(in oklab, var(--espresso) 85%, transparent),
+    color-mix(in oklab, var(--espresso) 45%, transparent)
+  );
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -90,24 +105,83 @@
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 0.95; letter-spacing: -0.01em; text-transform: uppercase; }
-  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-@utility container-x { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
-@utility section-y { padding-block: clamp(3.5rem, 9vw, 8.5rem); }
-@utility eyebrow { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
-@utility display-xl { font-size: clamp(2.5rem, 8.5vw, 7.5rem); }
-@utility display-lg { font-size: clamp(2.5rem, 6vw, 5.25rem); }
-@utility display-md { font-size: clamp(2rem, 4vw, 3.5rem); }
-@utility outline-text { color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, #ffffff 28%, transparent); }
-@utility bg-overlay-hero { background: var(--overlay-hero); }
-@utility bg-overlay-break { background: var(--overlay-break); }
-@utility text-error-light { color: var(--error-light); }
+@utility container-x {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+@utility section-y {
+  padding-block: clamp(3.5rem, 9vw, 8.5rem);
+}
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+@utility display-xl {
+  font-size: clamp(2.5rem, 8.5vw, 7.5rem);
+}
+@utility display-lg {
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
+}
+@utility display-md {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+@utility outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in oklab, #ffffff 28%, transparent);
+}
+@utility bg-overlay-hero {
+  background: var(--overlay-hero);
+}
+@utility bg-overlay-break {
+  background: var(--overlay-break);
+}
+@utility text-error-light {
+  color: var(--error-light);
+}
 
-@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-@utility animate-rise { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}

@@ -27,6 +27,12 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      ...(contact.siteUrl
+        ? [{ property: "og:image", content: `${contact.siteUrl}/hanuman-logo-full.png` }]
+        : []),
+      ...(contact.siteUrl
+        ? [{ name: "twitter:image", content: `${contact.siteUrl}/hanuman-logo-full.png` }]
+        : []),
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
@@ -42,6 +48,8 @@ export const Route = createFileRoute("/")({
           name: business.name,
           description: business.description,
           foundingDate: String(business.established),
+          telephone: contact.phone,
+          image: contact.siteUrl ? `${contact.siteUrl}/hanuman-logo-full.png` : undefined,
           areaServed: "Tamil Nadu, India",
           address: {
             "@type": "PostalAddress",

@@ -25,8 +25,7 @@ jobs:
           git remote add upstream https://github.com/strucureo-comp/hanuman-charcoal-depot.git
           git fetch upstream main
           git merge upstream/main --allow-unrelated-histories -X theirs --no-commit --no-edit
-          if [ -f .git/MERGE_HEAD ]; then
-            git checkout HEAD -- .github/workflows
-            git commit --no-edit
-          fi
+          git rm -rf --ignore-unmatch .github/workflows
+          git checkout HEAD -- .github/workflows
+          git commit --allow-empty -m "Sync from upstream"
           git push origin main

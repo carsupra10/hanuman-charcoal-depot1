@@ -4,6 +4,14 @@ import { expect, test } from "@playwright/test";
 test("homepage renders the business and primary enquiry path", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Hanuman Charcoal Depot/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://www.hanumancharcoaldepot.com",
+  );
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    "content",
+    "https://www.hanumancharcoaldepot.com",
+  );
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator("#products")).toBeAttached();
   await expect(page.locator("#enquiry form")).toBeAttached();
@@ -83,6 +91,12 @@ test("production worker sends required security headers", async ({ request }) =>
   const headers = response.headers();
   expect(headers["strict-transport-security"]).toContain("max-age=31536000");
   expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(headers["content-security-policy"]).toContain(
+    "img-src 'self' data: https://res.cloudinary.com https://houseofcharcoal.co.uk",
+  );
+  expect(headers["content-security-policy"]).toContain(
+    "media-src 'self' https://res.cloudinary.com https://houseofcharcoal.co.uk",
+  );
   expect(headers["x-content-type-options"]).toBe("nosniff");
   expect(headers["x-frame-options"]).toBe("DENY");
   expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");

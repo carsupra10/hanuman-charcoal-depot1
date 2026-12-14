@@ -1,10 +1,8 @@
 import { writeFile } from "node:fs/promises";
 
-const siteUrl = process.env.VITE_SITE_URL?.trim().replace(/\/+$/, "");
-if (!siteUrl) {
-  console.warn("[sitemap] VITE_SITE_URL is not set; skipping sitemap generation.");
-  process.exit(0);
-}
+const siteUrl = (process.env.VITE_SITE_URL || "https://www.hanumancharcoaldepot.com")
+  .trim()
+  .replace(/\/+$/, "");
 
 let parsed;
 try {

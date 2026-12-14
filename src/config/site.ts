@@ -39,7 +39,9 @@ export const contact = {
   whatsapp: "919840183050",
   email: "",
   address: "",
-  siteUrl: (import.meta.env["VITE_SITE_URL"] ?? "").trim().replace(/\/+$/, ""),
+  siteUrl: (import.meta.env["VITE_SITE_URL"] || "https://www.hanumancharcoaldepot.com")
+    .trim()
+    .replace(/\/+$/, ""),
 };
 
 const localImage = (name: string) => (width: number) => `/images/${name}-${width}.webp`;

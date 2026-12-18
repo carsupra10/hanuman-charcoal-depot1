@@ -157,3 +157,11 @@ export const nav = [
   { label: "Gallery", href: "#gallery" },
   { label: "Distribution", href: "#distribution" },
 ];
+
+export const launchBanner = {
+  // Active for 1 week from launch day (19 Dec 2026 – 26 Dec 2026 IST)
+  startsAt: "2026-12-19T00:00:00+05:30",
+  endsAt: "2026-12-26T23:59:59+05:30",
+  badge: "Launching",
+  items: ["Official Launch of Hanuman Charcoal Depot Website — 19 Dec 2026"],
+};

@@ -275,32 +275,40 @@ export function ImageBreak() {
   );
 }
 
+const manufacturingHighlights = [
+  "Multiple manufacturing units",
+  "Continuous production operations",
+  "Coordinated manufacturing activities",
+  "Consistent product availability",
+  "Bulk order support",
+];
+
 export function Distribution() {
   return (
     <section id="distribution" className="section-y bg-espresso" aria-labelledby="dist-title">
       <div className="container-x">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
           <div>
-            <p className="eyebrow text-cream-text">Distribution</p>
+            <p className="eyebrow text-[#c8a86b]">Multiple Manufacturing Units</p>
             <h2 id="dist-title" className="display-lg mt-5">
-              Rooted in Chennai.
+              Continuous Production.
               <br />
-              Supplying Tamil Nadu.
+              Consistent Supply.
             </h2>
           </div>
           <p className="self-end text-xl text-cream-text">{business.distribution}</p>
         </div>
-        <div className="mt-20 grid border-t border-line-dark md:grid-cols-3">
-          {["Bulk Supply", "Wholesale Distribution", "Dependable Delivery"].map((t, i) => (
-            <div
+        <ol className="mt-16 grid border-t border-line-dark sm:grid-cols-2 lg:grid-cols-3">
+          {manufacturingHighlights.map((t, i) => (
+            <li
               key={t}
-              className={`py-10 ${i ? "border-t border-line-dark md:border-l md:border-t-0 md:pl-10" : "md:pr-10"}`}
+              className="border-b border-line-dark py-8 sm:pr-8 lg:pr-10"
             >
-              <span className="eyebrow text-cream-text">0{i + 1}</span>
-              <h3 className="mt-4 text-4xl">{t}</h3>
-            </div>
+              <span className="eyebrow text-[#c8a86b]">0{i + 1}</span>
+              <h3 className="mt-3 text-2xl sm:text-3xl">{t}</h3>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

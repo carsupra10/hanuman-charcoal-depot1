@@ -16,7 +16,7 @@ export const business = {
   description:
     "Established in 1936, Hanuman Charcoal Depot is a proud third-generation family business with nearly a century of experience in supplying premium-quality charcoal and industrial raw materials. Built on trust, integrity, and reliability, we serve customers across multiple industries throughout Tamil Nadu.",
   distribution:
-    "With yards strategically located across Tamil Nadu, we support efficient storage, seamless distribution, and timely delivery to meet our customers’ requirements.",
+    "Our multiple manufacturing units support ongoing production activities, helping maintain consistent product availability and meet commercial and industrial requirements.",
 };
 
 /**

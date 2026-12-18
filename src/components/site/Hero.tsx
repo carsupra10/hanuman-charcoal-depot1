@@ -72,7 +72,7 @@ export function Hero({ revealReady = true }: { revealReady?: boolean }) {
       )}
       <div className="absolute inset-0 bg-overlay-hero" aria-hidden />
 
-      <div className="container-x relative flex flex-1 items-end pb-6 pt-24 max-[359px]:pt-16 sm:pb-8 sm:pt-32">
+      <div className="container-x relative flex flex-1 items-end pb-6 pt-36 max-[359px]:pt-32 sm:pb-8 sm:pt-40">
         <div className="max-w-4xl">
           <p
             className={`eyebrow text-cream-text transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${

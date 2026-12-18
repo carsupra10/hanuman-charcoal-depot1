@@ -166,8 +166,8 @@ export function Header({
             navReady ? "opacity-100" : "opacity-0",
           )}
         >
-          <div className="flex items-center">
-            <span className="z-10 shrink-0 bg-espresso px-4 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#f4c430] sm:px-5 sm:text-sm">
+          <div className="flex items-stretch">
+            <span className="z-10 flex shrink-0 items-center bg-espresso px-4 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#f4c430] sm:px-5 sm:text-sm">
               {launchBanner.badge}
             </span>
             <div

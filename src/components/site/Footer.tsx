@@ -7,7 +7,7 @@ export function Footer() {
       <div className="container-x">
         <p
           aria-hidden
-          className="font-display text-[clamp(4.5rem,18vw,15rem)] font-bold leading-[0.8]"
+          className="font-display text-[clamp(3.25rem,12vw,10rem)] font-bold leading-[0.9] tracking-[-0.04em]"
         >
           HANUMAN
         </p>

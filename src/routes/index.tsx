@@ -3,6 +3,7 @@ import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
 import {
   Commitment,
+  ContactSection,
   Distribution,
   Gallery,
   Heritage,
@@ -90,6 +91,7 @@ function Index() {
         <WhyHanuman />
         <Commitment />
         <Enquiry />
+        <ContactSection />
       </main>
       <Footer />
     </>

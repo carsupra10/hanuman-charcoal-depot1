@@ -8,7 +8,7 @@
   --radius-sm: 0px;
   --radius-md: 2px;
   --radius-lg: var(--radius);
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -111,9 +111,8 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 700;
-    line-height: 0.95;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
   }
   :focus-visible {
     outline: 2px solid currentColor;
@@ -150,13 +149,13 @@
   text-transform: uppercase;
 }
 @utility display-xl {
-  font-size: clamp(2.5rem, 8.5vw, 7.5rem);
+  font-size: clamp(3rem, 7.8vw, 6.25rem);
 }
 @utility display-lg {
-  font-size: clamp(2.5rem, 6vw, 5.25rem);
+  font-size: clamp(2.65rem, 5.8vw, 4.9rem);
 }
 @utility display-md {
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(2.15rem, 4vw, 3.45rem);
 }
 @utility outline-text {
   color: transparent;

@@ -1,13 +1,13 @@
-import { ArrowRight } from "lucide-react";
-import { business, contact, industries, media, products } from "@/config/site";
-import { createProductWhatsAppUrl } from "@/lib/enquiry";
+import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
+import { business, contact, googleReviews, industries, media, products } from "@/config/site";
+import { createGeneralWhatsAppUrl, createProductWhatsAppUrl } from "@/lib/enquiry";
 import { SafeImage } from "./SafeImage";
 
 export function Heritage() {
   return (
     <section id="story" className="section-y bg-espresso" aria-labelledby="story-title">
       <div className="container-x grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
-        <p aria-hidden className="font-display display-xl font-bold uppercase leading-[0.85]">
+        <p aria-hidden className="font-display display-xl font-bold leading-[0.95] tracking-[-0.03em]">
           Since
           <br />
           <span className="outline-text">1936</span>
@@ -19,7 +19,7 @@ export function Heritage() {
           </h2>
           <p className="mt-8 max-w-2xl text-lg text-cream-text">{business.description}</p>
           <hr className="my-10 border-line-dark" />
-          <p className="font-display text-2xl font-semibold uppercase tracking-wide">
+          <p className="font-display text-xl font-semibold tracking-[-0.02em] sm:text-2xl">
             A family legacy built on quality, integrity, and dependable service.
           </p>
         </div>
@@ -73,28 +73,27 @@ export function Products() {
             ))}
         </div>
 
-        <ul className="mt-12 border-t border-line-light">
+        <ul className="mt-8 md:mt-12 md:border-t md:border-line-light">
           {rest.map((p, i) => (
             <li
               key={p.name}
-              className="grid grid-cols-[auto_1fr] items-center gap-x-6 gap-y-4 border-b border-line-light py-7 md:grid-cols-[60px_140px_1fr_auto] md:gap-8"
+              className="group grid grid-cols-1 gap-5 border-b border-line-light py-7 md:grid-cols-[60px_140px_1fr_auto] md:items-center md:gap-8"
             >
-              <span className="eyebrow text-ink-soft">0{i + 3}</span>
-              <div className="col-span-1 hidden aspect-[4/3] w-[140px] overflow-hidden bg-espresso-3 md:block">
+              <span className="eyebrow order-2 text-ink-soft md:order-1">0{i + 3}</span>
+              <div className="order-1 aspect-[4/3] w-full overflow-hidden bg-espresso-3 md:order-2 md:w-[140px]">
                 <SafeImage
                   src={p.image}
                   alt={p.alt}
-                  label=""
-                  widths={[640]}
-                  sizes="140px"
-                  className="h-full w-full"
+                  label={p.name}
+                  sizes="(min-width:768px) 140px, 100vw"
+                  className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </div>
-              <div className="col-span-2 md:col-span-1">
+              <div className="order-3">
                 <h3 className="text-3xl md:text-4xl">{p.name}</h3>
                 <p className="mt-2 max-w-xl text-ink-soft">{p.description}</p>
               </div>
-              <div className="col-span-2 md:col-span-1">
+              <div className="order-4">
                 <EnquireButton name={p.name} />
               </div>
             </li>
@@ -131,9 +130,9 @@ export function Industries() {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow text-cream-text">Industries We Serve</p>
           <h2 id="ind-title" className="display-lg mt-5">
-            From hospitality
+            Supplying small businesses
             <br />
-            to heavy industry.
+            and major industries.
           </h2>
         </div>
         <ol className="border-t border-line-dark">
@@ -143,7 +142,7 @@ export function Industries() {
               className="group flex items-baseline gap-8 border-b border-line-dark py-8 transition-colors hover:bg-espresso-3 md:py-10 md:pl-4"
             >
               <span className="eyebrow text-cream-text">0{i + 1}</span>
-              <span className="font-display text-3xl font-bold uppercase transition-transform duration-300 group-hover:translate-x-2 md:text-5xl">
+              <span className="font-display text-2xl font-bold tracking-[-0.02em] transition-transform duration-300 group-hover:translate-x-2 md:text-4xl">
                 {n}
               </span>
             </li>
@@ -188,7 +187,7 @@ export function Gallery() {
             Your browser does not support the video tag.
           </video>
           <figcaption className="flex flex-wrap items-baseline justify-between gap-3 border-t border-line-dark px-5 py-4">
-            <span className="font-display text-lg font-semibold uppercase tracking-wide text-cream">
+            <span className="font-display text-lg font-semibold tracking-[-0.01em] text-cream">
               Inside the depot
             </span>
             <span className="eyebrow text-cream-text">2 min 52 sec</span>
@@ -213,12 +212,64 @@ export function ImageBreak() {
         className="absolute inset-0 h-full w-full object-[center_40%]"
       />
       <div className="absolute inset-0 bg-overlay-break" aria-hidden />
-      <div className="container-x relative pb-20 pt-40">
-        <h2 id="break-title" className="display-xl">
-          Quality materials.
-          <br />
-          Reliable relationships.
-        </h2>
+      <div className="container-x relative pb-16 pt-28 sm:pb-20 sm:pt-36">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <h2
+            id="break-title"
+            className="text-[clamp(1.75rem,3.4vw,3rem)] font-bold leading-[1.12] tracking-[-0.03em]"
+          >
+            Quality materials.
+            <br />
+            Reliable relationships.
+          </h2>
+          <a
+            href={googleReviews.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/rev inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-white underline-offset-8 hover:underline"
+          >
+            View on Google
+            <ArrowRight
+              size={15}
+              aria-hidden
+              className="transition-transform group-hover/rev:translate-x-1"
+            />
+          </a>
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {googleReviews.items.map((review) => (
+            <article
+              key={review.title}
+              className="flex flex-col justify-between border border-line-dark bg-espresso/80 p-6 backdrop-blur-sm"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="eyebrow text-[#c8a86b]">{review.title}</span>
+                  <div
+                    className="flex items-center gap-0.5 text-[#c8a86b]"
+                    aria-label={`${review.rating} out of 5 stars`}
+                  >
+                    {Array.from({ length: 5 }).map((_, starIdx) => (
+                      <Star
+                        key={starIdx}
+                        size={13}
+                        aria-hidden
+                        className={starIdx < review.rating ? "fill-current" : "opacity-30"}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <blockquote className="mt-4 text-sm leading-relaxed text-cream-text sm:text-base">
+                  “{review.text}”
+                </blockquote>
+              </div>
+              <p className="mt-5 border-t border-line-dark pt-4 text-xs font-semibold text-white">
+                {review.segment}
+              </p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -304,6 +355,122 @@ export function Commitment() {
           supply network, and customer-first approach make us a dependable partner for businesses
           across Tamil Nadu.
         </p>
+      </div>
+    </section>
+  );
+}
+
+export function ContactSection() {
+  return (
+    <section
+      id="contact"
+      className="section-y border-t border-line-light bg-paper text-ink"
+      aria-labelledby="contact-title"
+    >
+      <div className="container-x">
+        <p className="eyebrow text-[#8e7448]">Get in Touch</p>
+        <h2
+          id="contact-title"
+          className="mt-4 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink"
+        >
+          Contact Hanuman Charcoal Depot
+        </h2>
+        <p className="mt-4 max-w-2xl text-base text-ink-soft sm:text-lg">
+          For product details, bulk orders and supply enquiries, please contact us.
+        </p>
+
+        <div className="mt-12 grid gap-x-16 md:grid-cols-2">
+          <div>
+            <div className="border-b border-line-light py-6">
+              <p className="eyebrow text-[#8e7448]">Phone</p>
+              <p className="mt-2.5 text-base font-medium text-ink sm:text-lg">
+                <a
+                  href={`tel:${contact.landline.replace(/[^\d+]/g, "")}`}
+                  className="underline-offset-4 hover:underline"
+                >
+                  044 2535 4243
+                </a>
+                <span className="mx-2 text-ink-soft" aria-hidden>
+                  ·
+                </span>
+                <a
+                  href={`tel:+91${contact.phone.replace(/\D/g, "")}`}
+                  className="underline-offset-4 hover:underline"
+                >
+                  +91 98401 83050
+                </a>
+              </p>
+            </div>
+
+            <div className="border-b border-line-light py-6">
+              <p className="eyebrow text-[#8e7448]">Email</p>
+              <p className="mt-2.5 text-base font-medium text-ink sm:text-lg">
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="break-all underline-offset-4 hover:underline"
+                >
+                  {contact.email}
+                </a>
+              </p>
+            </div>
+
+            <div className="border-b border-line-light py-6">
+              <p className="eyebrow text-[#8e7448]">Address</p>
+              <p className="mt-2.5 max-w-lg text-base leading-relaxed text-ink sm:text-lg">
+                {contact.address}
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <div className="border-b border-line-light py-6">
+              <p className="eyebrow text-[#8e7448]">Business Hours</p>
+              <div className="mt-2.5 space-y-1 text-base text-ink sm:text-lg">
+                {contact.hours.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </div>
+            </div>
+
+            <div className="border-b border-line-light py-6">
+              <p className="eyebrow text-[#8e7448]">Find Us</p>
+              <p className="mt-2.5">
+                <a
+                  href={googleReviews.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/link inline-flex items-center gap-1.5 text-base font-medium text-ink underline-offset-4 hover:underline sm:text-lg"
+                >
+                  Open location in Google Maps
+                  <ArrowUpRight
+                    size={17}
+                    aria-hidden
+                    className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                  />
+                </a>
+              </p>
+            </div>
+
+            <div className="border-b border-line-light py-6">
+              <p className="eyebrow text-[#8e7448]">WhatsApp Enquiry</p>
+              <p className="mt-2.5">
+                <a
+                  href={createGeneralWhatsAppUrl(contact.whatsapp)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/link inline-flex items-center gap-1.5 text-base font-medium text-ink underline-offset-4 hover:underline sm:text-lg"
+                >
+                  Message us on WhatsApp
+                  <ArrowUpRight
+                    size={17}
+                    aria-hidden
+                    className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                  />
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

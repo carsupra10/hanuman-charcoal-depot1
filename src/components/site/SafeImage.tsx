@@ -28,7 +28,7 @@ export function SafeImage({
         role="img"
         aria-label={alt}
       >
-        <span className="font-display text-3xl font-bold uppercase text-cream-text">{label}</span>
+        <span className="font-display text-2xl font-bold tracking-[-0.02em] text-cream-text">{label}</span>
       </div>
     );
   }

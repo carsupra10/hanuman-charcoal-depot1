@@ -98,7 +98,7 @@ export function Header() {
                   <a
                     href={n.href}
                     onClick={() => setOpen(false)}
-                    className="block py-5 font-display text-4xl font-bold uppercase"
+                    className="block py-5 font-display text-3xl font-bold tracking-[-0.02em]"
                   >
                     {n.label}
                   </a>

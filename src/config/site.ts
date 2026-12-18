@@ -37,11 +37,36 @@ export const contact = {
   phone: "9840183050",
   alternatePhone: "9444366806",
   whatsapp: "919840183050",
-  email: "",
-  address: "",
+  email: "hanumancharcoaldepot@gmail.com",
+  address: "New No. 64, Old No. 73, Rasappa Chetty Street, Park Town, Chennai – 600003, Tamil Nadu, India",
+  hours: ["Monday–Saturday: 9:00 AM–8:00 PM", "Sunday: Closed"],
   siteUrl: (import.meta.env["VITE_SITE_URL"] || "https://www.hanumancharcoaldepot.com")
     .trim()
     .replace(/\/+$/, ""),
+};
+
+export const googleReviews = {
+  mapsUrl: "https://www.google.com/maps/place/?q=place_id:ChIJP2dNbgBvUjoRE8J4NLkPnSQ",
+  items: [
+    {
+      title: "BBQ Charcoal",
+      segment: "Hotel & Restaurant · Chennai",
+      rating: 5,
+      text: "Best quality BBQ charcoal in Chennai. Fast delivery.",
+    },
+    {
+      title: "Industrial Supply",
+      segment: "Industrial Buyer · Tamil Nadu",
+      rating: 5,
+      text: "Excellent service and reliable bulk supply of industrial charcoal and salt.",
+    },
+    {
+      title: "Wholesale Charcoal",
+      segment: "Wholesale Buyer · Chennai",
+      rating: 5,
+      text: "Good quality firewood charcoal at fair wholesale prices. Always on time.",
+    },
+  ],
 };
 
 const localImage = (name: string) => (width: number) => `/images/${name}-${width}.webp`;

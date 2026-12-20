@@ -318,7 +318,7 @@ const reasons = [
   "Serving customers since 1936",
   "Proud third-generation family business",
   "Supplying hotels and industries",
-  "Yards across Tamil Nadu",
+  "Multiple yards",
   "Reliable bulk and wholesale distribution",
   "Commitment to quality and dependable service",
 ];

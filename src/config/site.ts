@@ -46,7 +46,8 @@ export const contact = {
 };
 
 export const googleReviews = {
-  mapsUrl: "https://www.google.com/maps/place/?q=place_id:ChIJP2dNbgBvUjoRE8J4NLkPnSQ",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Hanuman+Charcoal+Depot+Park+Town+Chennai&query_place_id=ChIJP2dNbgBvUjoRE8J4NLkPnSQ",
   items: [
     {
       title: "BBQ Charcoal",

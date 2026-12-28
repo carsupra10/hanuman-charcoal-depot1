@@ -90,7 +90,7 @@ test("production worker sends required security headers", async ({ request }) =>
   expect(response.ok()).toBe(true);
   const headers = response.headers();
   expect(headers["strict-transport-security"]).toContain("max-age=31536000");
-  expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(headers["content-security-policy"]).toContain("frame-ancestors 'self' https://sovo-website.strucureo.space");
   expect(headers["content-security-policy"]).toContain(
     "img-src 'self' data: https://res.cloudinary.com https://houseofcharcoal.co.uk",
   );
@@ -98,7 +98,6 @@ test("production worker sends required security headers", async ({ request }) =>
     "media-src 'self' https://res.cloudinary.com https://houseofcharcoal.co.uk",
   );
   expect(headers["x-content-type-options"]).toBe("nosniff");
-  expect(headers["x-frame-options"]).toBe("DENY");
   expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
 });
 

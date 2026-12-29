@@ -11,6 +11,7 @@ export const business = {
   name: "Hanuman Charcoal Depot",
   established: 1936,
   gstin: "33AAMFH0755P1ZZ",
+  owners: ["D. Ganesh Prasad", "D. Santhosh Kumar"],
   tagline: "Since 1936 — Three Generations of Trust & Excellence",
   positioning: "Chennai’s Trusted Name in Charcoal and Industrial Supplies",
   description:
@@ -160,9 +161,11 @@ export const nav = [
 ];
 
 export const launchBanner = {
-  // Active for 1 week from launch day (19 Dec 2026 – 26 Dec 2026 IST)
-  startsAt: "2026-12-19T00:00:00+05:30",
-  endsAt: "2026-12-26T23:59:59+05:30",
-  badge: "Launching",
-  items: ["Official Launch of Hanuman Charcoal Depot Website — 19 Dec 2026"],
+  // Active for the New Year / temple festival shop holiday notice (30 Dec 2026 – 1 Jan 2027 IST)
+  startsAt: "2026-12-30T00:00:00+05:30",
+  endsAt: "2027-01-01T23:59:59+05:30",
+  badge: "Notice",
+  items: [
+    "Hanuman Charcoal Depot will remain closed on 1st January 2027 (Friday) due to the temple festival. Kindly place your orders by 31st December 2026. Thank you for your understanding!",
+  ],
 };

@@ -160,7 +160,7 @@ export function Header({
       {showLaunchBanner && !open && (
         <div
           role="region"
-          aria-label="Launch announcement"
+          aria-label="Shop holiday notice"
           className={cn(
             "overflow-hidden border-y border-black/15 bg-[#f4c430] text-espresso transition-opacity duration-700",
             navReady ? "opacity-100" : "opacity-0",

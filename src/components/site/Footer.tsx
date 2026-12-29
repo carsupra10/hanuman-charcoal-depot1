@@ -56,6 +56,7 @@ export function Footer() {
               </li>
             )}
             {contact.address && <li>{contact.address}</li>}
+            {business.owners.length > 0 && <li>Owners: {business.owners.join(", ")}</li>}
             <li>GSTIN: {business.gstin}</li>
             <li>Chennai, Tamil Nadu</li>
           </ul>
